@@ -36,3 +36,12 @@
     transform: rotate(360deg);
   }
 }
+
+#superset-container iframe {
+  width: 100% !important;
+  min-height: 100vw !important;
+  overflow-x: hidden !important;
+  overflow-y: hidden !important;
+  border: none;
+  display: block;
+}
