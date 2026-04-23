@@ -1,0 +1,42 @@
+version: "3.8"
+
+services:
+  superset:
+    image: apache/superset:latest
+    container_name: superset
+    ports:
+      - "3009:8088"
+    environment:
+      - SUPERSET_CONFIG_PATH=/app/pythonpath/superset_config.py
+    volumes:
+      - ./docker/superset_config.py:/app/pythonpath/superset_config.py
+      - superset_home:/app/superset_home
+    depends_on:
+      - superset-db
+      - superset-redis
+    restart: unless-stopped
+
+  superset-db:
+    image: postgres:15
+    container_name: superset-db
+    environment:
+      POSTGRES_DB: superset
+      POSTGRES_USER: superset
+      POSTGRES_PASSWORD: superset
+    volumes:
+      - superset_db_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  superset-redis:
+    image: redis:7
+    container_name: superset-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - superset_redis_data:/data
+    restart: unless-stopped
+
+volumes:
+  superset_home:
+  superset_db_data:
+  superset_redis_data:

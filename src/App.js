@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 
 axios.defaults.withCredentials = true;
 
-const supersetUrl = 'http://localhost:8088';
+const supersetUrl = 'http://localhost:3009';
 const supersetApiUrl = supersetUrl + '/api/v1/security';
 const dashboardId = "c284a754-a1a1-4d26-b9a1-3a3713df43c6";
 
